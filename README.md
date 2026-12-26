@@ -1,48 +1,36 @@
 # nakomponents
 
-Shared UI primitives, canonical near-black Tailwind v4 theme tokens, and shared `oxlint` preset for QuillDev web apps (`nako-portal`, `Nanime`, `nanotes`, `nakotoba`).
+The shared React UI primitives, near-black + pink Tailwind v4 theme, and `oxlint` preset behind Nako's React web apps (including [nanotes](https://github.com/QuillDev/nanotes) and [Nakotoba](https://github.com/QuillDev/nakotoba)).
+
+## Why nakomponents
+
+- **One shared visual language.** Keeps buttons, inputs, modals, switches, and searchable selects consistent across every web app in the suite.
+- **Drop-in theme tokens.** Import one CSS file to get the dark palette and pink accent tokens.
+- **Shared lint rules.** Extend one `oxlint` config so every app follows the same bar.
 
 ## Usage
-
-Install via Bun:
 
 ```bash
 bun add github:QuillDev/nakomponents
 ```
 
-Import the canonical theme once in your app's CSS entrypoint:
+Import the theme in your CSS entrypoint:
 
 ```css
 @import "nakomponents/theme.css";
 ```
 
-Import primitives and plug-and-play controls:
+Use components directly:
 
 ```tsx
-import {
-  Button,
-  ConfirmDialog,
-  Input,
-  Modal,
-  MultiSelect,
-  SearchableSelect,
-  Switch,
-} from "nakomponents";
-```
-
-Extend the shared `oxlint` config in `.oxlintrc.json`:
-
-```json
-{
-  "extends": ["./node_modules/nakomponents/oxlint.json"]
-}
+import { Button, ConfirmDialog, Input, Modal, MultiSelect, SearchableSelect, Switch } from "nakomponents";
 ```
 
 ## Development
 
 ```bash
 bun install
-bun run dev       # interactive preview gallery
-bun run check     # typecheck + oxlint + react-doctor + bun test
-bun run build     # build dist/ (ESM + .d.ts + theme.css)
+bun run dev    # interactive preview gallery
+bun run check  # typecheck, lint, and tests
+bun run build
 ```
